@@ -1,0 +1,12 @@
+{
+  "name": "chat-bridge",
+  "description": "Move chats between Claude Code and Codex",
+  "owner": { "name": "Karan Chavda" },
+  "plugins": [
+    {
+      "name": "chat-bridge",
+      "source": "./",
+      "description": "Move chats between Claude Code and Codex, even when one of them has run out of usage. Plus: Codex reviews a plan."
+    }
+  ]
+}
