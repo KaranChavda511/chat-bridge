@@ -1,4 +1,4 @@
-<img src="assets/icon.svg" width="64" alt="">
+<img src="assets/icon.svg" width="88" alt="">
 
 # Chat Bridge
 
@@ -9,7 +9,7 @@ Use **Claude Code** and **Codex** together, with one plugin for both.
 - **Ask Codex without leaving Claude.** Get a second opinion, an answer from another model, or an image, and go on in the
   same chat.
 
-<img src="docs/images/overview.png" width="820" alt="Overview. Move a chat: to-codex moves the Claude Code chat to Codex, to-claude brings the new work back into the same chat, no AI needed. Ask Codex: Claude sends a question to Codex and goes on with the answer or the image">
+<img src="docs/images/overview.png" width="820" alt="Two apps, one chat. Move a chat when your usage runs out, no AI needed: to-codex takes the whole chat to Codex, to-claude brings only the new part back. Ask Codex without leaving Claude: a question goes to Codex and the answer or an image comes back">
 
 ## Install
 
@@ -61,6 +61,8 @@ In Codex, `to-claude --list` shows your Claude chats the same way. If Codex answ
 
 ## Move a chat
 
+<img src="docs/images/demo.webp" width="820" alt="Animation: Claude Code says usage limit reached. After /chat-bridge:to-codex the whole chat crosses a bridge to Codex. Codex adds a test, and after to-claude only that new part crosses back into the same Claude chat">
+
 | You are in | Send | What happens |
 |---|---|---|
 | Claude Code | `/chat-bridge:to-codex` | This chat goes to Codex |
@@ -83,7 +85,7 @@ Say it in your own words. Claude calls Codex by itself and goes on with the answ
 |---|---|
 | A second opinion | "Ask Codex why this test fails" |
 | A certain model | "Ask Codex with gpt-6.2-sol if this plan is safe" |
-| An image | "Let Codex make an app icon, a red apple, and save it as icon.png" |
+| An image | "Let Codex make an app icon, a white key on orange, and save it as icon.png" |
 | Your Codex models and usage | "How much Codex usage do I have left?" |
 
 - **It uses AI:** your Codex usage, and a little of Claude. When Claude's usage has run out, move the chat instead.
