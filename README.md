@@ -190,6 +190,25 @@ this list in the app. In Claude Code, the short forms `/to-codex` and `/from-cod
 - **Very long chats** may not fit in Codex. The answer then tells you to start a new Codex chat from the notes file.
 - **After an app update,** try it on a small chat first. Both apps can change how they store chats.
 
+## Extra: Claude asks Codex during a chat
+
+Say it in your own words, and Claude calls Codex by itself and goes on with the answer:
+
+| You want | Say, for example |
+|---|---|
+| A second opinion | "Ask Codex why this test fails" |
+| A certain model | "Ask Codex with gpt-6.2-sol if this plan is safe" |
+| An image | "Let Codex make an app icon, a red apple, and save it as icon.png" |
+| Your Codex models and usage | "How much Codex usage do I have left?" |
+
+- It is an MCP server inside this plugin, with the tools `ask_codex`, `codex_image` and `codex_info`. Nothing extra to install.
+  `/mcp` in Claude Code shows it as `codex`.
+- **It uses AI:** your Codex usage, and a little of Claude. When Claude's usage has run out, move the chat instead.
+- **Codex can read your files but not change them.** Its own MCP servers, apps and plugins are off for these questions.
+- **Privacy.** The question, and the files Codex opens, go to OpenAI. Claude asks you before the first call, unless you allowed it.
+- Codex does not see your Claude chat, only the question. Claude can ask follow-up questions in the same Codex chat.
+- These Codex chats are archived right away, so your Codex chat list stays as it is. Images are kept in `~/.codex/generated_images/`.
+
 ## Extra: Codex reviews a plan
 
 In Claude Code, send `/chat-bridge:review-plan path/to/plan.md`, optionally followed by what to look at, for example
