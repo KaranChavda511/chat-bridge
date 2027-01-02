@@ -4,7 +4,8 @@ Only some of them: add their names, for example: render.py ask step1
 
   ask, step1 to step5   scenes.html, one sharp PNG per scene, trimmed to the card
   demo                  demo.html, the moving picture (WebP)
-  overview.png          not made here: open chat-bridge.pen in Pen (pen.dev) and export the frame "Overview" at 2x"""
+  overview.png          not made here: open chat-bridge.pen in Pen (pen.dev) and export the frame "Overview" at 2x.
+                        Before you commit it, delete the line "fileToken": it can lead to the file when it is shared in Pen"""
 import json, os, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageChops
