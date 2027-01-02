@@ -4,7 +4,7 @@ message per line comes in on stdin, the answers go out on stdout, and nothing el
 Every tool call starts its own Codex app-server, so calls can run side by side and one can be stopped alone.
 Unlike the moving of chats, this does use AI: the user's Codex usage.
 """
-import json, os, shutil, subprocess, sys, threading, time
+import json, os, shutil, signal, subprocess, sys, threading, time
 import chat_bridge as cb
 
 LIMIT = 25 * 60  # seconds for one answer
@@ -48,6 +48,38 @@ class Problem(Exception):
     """Something to tell Claude in plain words."""
 
 
+def processes():
+    """Everything that runs on this computer: {pid: (parent, start time)}."""
+    try:
+        out = subprocess.run(['ps', '-A', '-o', 'pid=', '-o', 'ppid=', '-o', 'lstart='], stdin=subprocess.DEVNULL,
+                             capture_output=True, text=True, timeout=10).stdout
+    except (OSError, subprocess.TimeoutExpired):
+        return {}
+    return {int(pid): (int(parent), start.strip()) for pid, parent, start in (l.split(None, 2) for l in out.splitlines())}
+
+
+def below(top):
+    """What a process started, and what that started: {pid: start time}."""
+    rows, found, todo = processes(), {}, [top]
+    while todo:
+        parent = todo.pop()
+        for pid, (its_parent, start) in rows.items():
+            if its_parent == parent and pid not in found:
+                found[pid] = start
+                todo.append(pid)
+    return found
+
+
+class Codex(cb.Codex):
+    def _next(self, deadline, what):
+        """Nobody is there to answer a question from Codex, so it gets a no at once, also while it still owes us a reply."""
+        while True:
+            m = super()._next(deadline, what)
+            if 'id' not in m or 'method' not in m:
+                return m
+            self._send({'id': m['id'], 'error': {'code': -32601, 'message': 'Nobody can answer this here. Go on without it.'}})
+
+
 class Call:
     """One running tool call. stop() can come from another thread at any moment."""
 
@@ -55,25 +87,41 @@ class Call:
         self.codex, self.stopped, self.lock = None, False, threading.Lock()
 
     def start(self):
-        codex = cb.Codex()
+        try:
+            return Codex(self.started)
+        except BaseException:  # it runs already, but did not say hello
+            self.end()
+            raise
+
+    def started(self, codex):
         with self.lock:
             self.codex = codex
             stopped = self.stopped
         if stopped:
-            self.end()
             raise Problem('Stopped.')
-        return codex
 
     def end(self):
         with self.lock:
             codex, self.codex = self.codex, None
-        if codex:
-            codex.p.terminate()  # first the friendly way: Codex then also ends the commands it started
-            try:
-                codex.p.wait(5)
-            except subprocess.TimeoutExpired:
-                codex.p.kill()
-                codex.p.wait()
+        if not codex:
+            return
+        started = below(codex.p.pid)
+        codex.p.terminate()  # first the friendly way
+        try:
+            codex.p.wait(5)
+        except subprocess.TimeoutExpired:
+            started.update(below(codex.p.pid))
+            codex.p.kill()
+            codex.p.wait()
+        # A command that Codex was running in its sandbox goes on without it, for example a dev server. The start time shows that
+        # a number still belongs to the same process.
+        now = processes()
+        for pid, start in started.items():
+            if pid in now and now[pid][1] == start:
+                try:
+                    os.kill(pid, signal.SIGKILL)
+                except OSError:
+                    pass  # just gone
 
     def stop(self):
         self.stopped = True
@@ -81,14 +129,11 @@ class Call:
 
 
 def events(codex, end):
-    """What Codex reports while it works. Nobody is there to answer a question from Codex, so it gets a no at once."""
+    """What Codex reports while it works."""
     while True:
         while codex.notes:
             m = codex.notes.pop(0)
-            if 'id' in m:
-                codex._send({'id': m['id'], 'error': {'code': -32601, 'message': 'Nobody can answer this here. Go on without it.'}})
-            else:
-                yield m['method'], m.get('params') or {}
+            yield m['method'], m.get('params') or {}
         codex.notes.append(codex._next(end, 'the answer'))
 
 
@@ -131,7 +176,10 @@ def ask(call, prompt, model=None, effort=None, thread_id=None, folder=None):
                     error = (p['turn'].get('error') or {}).get('message') or 'Codex stopped before it was done.'
                 break
         # Archived: a follow-up still works, and the chat list (and "the newest chat" of from-codex) stays the user's own.
-        codex.call('thread/archive', {'threadId': tid})
+        try:
+            codex.call('thread/archive', {'threadId': tid}, 20)
+        except (RuntimeError, OSError, SystemExit):
+            pass  # the answer counts more than a clean list
         if error:
             raise Problem(f'Codex could not answer: {error}')
         return '\n\n'.join(t for t in said if t.strip()), images, tid, got.get('model') or model
@@ -219,6 +267,7 @@ def wrong(tool, a):
 def serve():
     cb.IN_APP = True
     out, lock, calls = sys.stdout, threading.Lock(), {}
+    signal.signal(signal.SIGTERM, signal.default_int_handler)  # stopped from outside: clean up too
 
     def send(m):
         with lock:
@@ -250,7 +299,7 @@ def serve():
             if method == 'notifications/cancelled':
                 call = calls.get(p.get('requestId'))
                 if call:
-                    threading.Thread(target=call.stop, daemon=True).start()
+                    threading.Thread(target=call.stop).start()
             elif rid is None:
                 continue
             elif method == 'initialize':
@@ -267,11 +316,13 @@ def serve():
                     send({'id': rid, 'result': {'content': [{'type': 'text', 'text': bad}], 'isError': True}})
                     continue
                 calls[rid] = Call()
-                threading.Thread(target=work, args=(rid, tool['name'], a), daemon=True).start()
+                threading.Thread(target=work, args=(rid, tool['name'], a)).start()
             else:
                 send({'id': rid, 'error': {'code': -32601, 'message': f'{method} is not supported'}})
     except KeyboardInterrupt:
         pass
     finally:
-        for call in list(calls.values()):  # Claude Code closed: leave no Codex running
-            call.stop()
+        for s in (signal.SIGINT, signal.SIGTERM):
+            signal.signal(s, signal.SIG_IGN)
+        for call in list(calls.values()):  # Claude Code closed: leave no Codex running. Python waits for these threads.
+            threading.Thread(target=call.stop).start()

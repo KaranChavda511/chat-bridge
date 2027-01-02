@@ -195,7 +195,7 @@ def choose(cs, what, words=''):
 class Codex:
     """Small client for Codex's own local app-server."""
 
-    def __init__(self):
+    def __init__(self, started=None):
         try:
             self.p = subprocess.Popen([codex_bin(), 'app-server'], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                       stderr=subprocess.DEVNULL, text=True, encoding='utf-8', cwd=HOME)
@@ -203,6 +203,8 @@ class Codex:
             die(f'cannot start Codex ({e})')
         self.q, self.n, self.notes = queue.Queue(), 0, []
         threading.Thread(target=self._read, daemon=True).start()
+        if started:
+            started(self)
         self.call('initialize', {'clientInfo': {'name': 'claude-to-codex', 'title': 'Claude to Codex', 'version': '1.0.0'},
                                  'capabilities': {'experimentalApi': True}})
         self._send({'method': 'initialized'})
