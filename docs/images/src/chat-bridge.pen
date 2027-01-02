@@ -1,0 +1,1377 @@
+{
+  "version": "2.28",
+  "children": [
+    {
+      "type": "page",
+      "id": "page",
+      "name": "Page 1",
+      "children": [
+        {
+          "type": "frame",
+          "id": "vr7Je",
+          "x": 0,
+          "y": 0,
+          "name": "Overview",
+          "width": 1000,
+          "height": 878,
+          "fill": "$bridge",
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "zqqlY",
+              "x": 40,
+              "y": 34,
+              "name": "Header",
+              "width": 920,
+              "gap": 20,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "nWQcv",
+                  "name": "Logo Mark",
+                  "width": 72,
+                  "height": 72,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "path",
+                      "id": "t5PvVn",
+                      "x": 0,
+                      "y": 3,
+                      "name": "Logo Bubble",
+                      "width": 72,
+                      "height": 65.25,
+                      "fill": "#FFFFFF",
+                      "geometry": "M128 88h256a64 64 0 0 1 64 64v144a64 64 0 0 1-64 64h-144l-92 76v-76h-20a64 64 0 0 1-64-64v-144a64 64 0 0 1 64-64z",
+                      "viewBox": [
+                        64,
+                        88,
+                        384,
+                        348
+                      ]
+                    },
+                    {
+                      "type": "path",
+                      "id": "xpzWz",
+                      "x": 8.25,
+                      "y": 12.75,
+                      "name": "Logo Towers",
+                      "width": 55.5,
+                      "height": 33.375,
+                      "stroke": "$bridge",
+                      "strokeWidth": 6,
+                      "strokeLinecap": "round",
+                      "strokeLinejoin": "round",
+                      "geometry": "M108 282h296m-218-142v178m140-178v178",
+                      "viewBox": [
+                        108,
+                        140,
+                        296,
+                        178
+                      ]
+                    },
+                    {
+                      "type": "path",
+                      "id": "RhzAZ",
+                      "x": 8.25,
+                      "y": 12.75,
+                      "name": "Logo Cable",
+                      "width": 55.5,
+                      "height": 16.125,
+                      "stroke": "$bridge",
+                      "strokeWidth": 4.5,
+                      "strokeLinecap": "round",
+                      "strokeLinejoin": "round",
+                      "geometry": "M108 226q58-14 78-86 70 172 140 0 20 72 78 86",
+                      "viewBox": [
+                        108,
+                        140,
+                        296,
+                        86
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "QULyR",
+                  "name": "Header Text",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "D1TG1",
+                      "name": "Headline",
+                      "fill": "#FFFFFF",
+                      "fontFamily": "Figtree",
+                      "fontSize": 46,
+                      "fontWeight": "800",
+                      "letterSpacing": -1,
+                      "lineHeight": 1.1,
+                      "content": "Two apps, one chat"
+                    },
+                    {
+                      "type": "text",
+                      "id": "J2P2Hr",
+                      "name": "Subhead",
+                      "fill": "#E3E9FF",
+                      "fontFamily": "Figtree",
+                      "fontSize": 19,
+                      "fontWeight": "normal",
+                      "lineHeight": 1.35,
+                      "content": "Move a chat between Claude Code and Codex, or ask Codex from inside Claude."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "gBx6q",
+              "x": 40,
+              "y": 158,
+              "name": "Move a chat when your usage runs out Title",
+              "width": 920,
+              "gap": 14,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "z70sR",
+                  "name": "Section Name",
+                  "fill": "#FFFFFF",
+                  "fontFamily": "Figtree",
+                  "fontSize": 24,
+                  "fontWeight": "700",
+                  "content": "Move a chat when your usage runs out"
+                },
+                {
+                  "type": "frame",
+                  "id": "bwx1I",
+                  "name": "Section Chip",
+                  "fill": "$sun",
+                  "cornerRadius": 99,
+                  "padding": [
+                    4,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "r6zsb",
+                      "name": "Chip Label",
+                      "fill": "#2A2205",
+                      "fontFamily": "Figtree",
+                      "fontSize": 15,
+                      "fontWeight": "700",
+                      "content": "No AI needed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "d4hQr",
+              "x": 40,
+              "y": 200,
+              "name": "Claude Code Window",
+              "width": 352,
+              "height": 276,
+              "fill": "$window",
+              "cornerRadius": 14,
+              "layout": "none",
+              "clip": true,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "TrjkJ",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Title Bar",
+                  "width": 352,
+                  "height": 46,
+                  "fill": "$bar",
+                  "gap": 9,
+                  "padding": [
+                    0,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "DxHup",
+                      "name": "App Dot",
+                      "width": 11,
+                      "height": 11,
+                      "fill": "$claude"
+                    },
+                    {
+                      "type": "text",
+                      "id": "t7DTi",
+                      "name": "App Name",
+                      "fill": "$claude",
+                      "fontFamily": "Figtree",
+                      "fontSize": 16,
+                      "fontWeight": "700",
+                      "content": "Claude Code"
+                    },
+                    {
+                      "type": "text",
+                      "id": "s0Q9U",
+                      "name": "Chat Name",
+                      "fill": "$quiet",
+                      "fontFamily": "Figtree",
+                      "fontSize": 16,
+                      "fontWeight": "normal",
+                      "content": "Fix the login bug"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Kc7Bc",
+                  "x": 16,
+                  "y": 60,
+                  "name": "Row 1",
+                  "width": 320,
+                  "height": 42,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "e2fU6",
+                      "name": "App Message",
+                      "stroke": "$sun",
+                      "strokeWidth": 1.5,
+                      "strokeAlignment": "inner",
+                      "cornerRadius": 10,
+                      "padding": [
+                        10,
+                        14
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "p0vyC",
+                          "name": "Message Text",
+                          "fill": "$sun",
+                          "fontFamily": "Figtree",
+                          "fontSize": 16,
+                          "fontWeight": "500",
+                          "lineHeight": 1.3,
+                          "content": "Usage limit reached"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "kgmhQ",
+                  "x": 16,
+                  "y": 114,
+                  "name": "Row 2",
+                  "width": 320,
+                  "height": 42,
+                  "justifyContent": "end",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Ix91w",
+                      "name": "User Message",
+                      "fill": "$bubble",
+                      "cornerRadius": [
+                        12,
+                        12,
+                        3,
+                        12
+                      ],
+                      "padding": [
+                        10,
+                        14
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "LycEu",
+                          "name": "Message Text",
+                          "fill": "$ink",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 15,
+                          "fontWeight": "600",
+                          "lineHeight": 1.3,
+                          "content": "/chat-bridge:to-codex"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "RMwck",
+                  "x": 16,
+                  "y": 168,
+                  "name": "Row 3",
+                  "width": 320,
+                  "height": 42,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "fjSUE",
+                      "name": "Quiet Note",
+                      "fill": "$quiet",
+                      "fontFamily": "Figtree",
+                      "fontSize": 16,
+                      "fontWeight": "normal",
+                      "content": "You go on in Codex"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "GKFDu",
+                  "x": 16,
+                  "y": 222,
+                  "name": "Row 4",
+                  "width": 320,
+                  "height": 42,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "n5tttF",
+                      "name": "App Message",
+                      "stroke": "$codex",
+                      "strokeWidth": 1.5,
+                      "strokeAlignment": "inner",
+                      "cornerRadius": 10,
+                      "padding": [
+                        10,
+                        14
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "OMLbA",
+                          "name": "Message Text",
+                          "fill": "$ink",
+                          "fontFamily": "Figtree",
+                          "fontSize": 16,
+                          "fontWeight": "500",
+                          "lineHeight": 1.3,
+                          "content": "Codex's work is added here"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "w1ws1",
+              "x": 608,
+              "y": 200,
+              "name": "Codex Window",
+              "width": 352,
+              "height": 276,
+              "fill": "$window",
+              "cornerRadius": 14,
+              "layout": "none",
+              "clip": true,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "TpCQU",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Title Bar",
+                  "width": 352,
+                  "height": 46,
+                  "fill": "$bar",
+                  "gap": 9,
+                  "padding": [
+                    0,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "tEnJv",
+                      "name": "App Dot",
+                      "width": 11,
+                      "height": 11,
+                      "fill": "$codex"
+                    },
+                    {
+                      "type": "text",
+                      "id": "b6mesV",
+                      "name": "App Name",
+                      "fill": "$codex",
+                      "fontFamily": "Figtree",
+                      "fontSize": 16,
+                      "fontWeight": "700",
+                      "content": "Codex"
+                    },
+                    {
+                      "type": "text",
+                      "id": "xZ8G1",
+                      "name": "Chat Name",
+                      "fill": "$quiet",
+                      "fontFamily": "Figtree",
+                      "fontSize": 16,
+                      "fontWeight": "normal",
+                      "content": "Fix the login bug"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "jPPJB",
+                  "x": 16,
+                  "y": 60,
+                  "name": "Row 1",
+                  "width": 320,
+                  "height": 42,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "YNnGO",
+                      "name": "Quiet Note",
+                      "fill": "$quiet",
+                      "fontFamily": "Figtree",
+                      "fontSize": 16,
+                      "fontWeight": "normal",
+                      "content": "The chat so far, same name"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "FaOz6",
+                  "x": 16,
+                  "y": 114,
+                  "name": "Row 2",
+                  "width": 320,
+                  "height": 42,
+                  "justifyContent": "end",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Jx2uU",
+                      "name": "User Message",
+                      "fill": "$bubble",
+                      "cornerRadius": [
+                        12,
+                        12,
+                        3,
+                        12
+                      ],
+                      "padding": [
+                        10,
+                        14
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "x5AGoO",
+                          "name": "Message Text",
+                          "fill": "$ink",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 15,
+                          "fontWeight": "600",
+                          "lineHeight": 1.3,
+                          "content": "from-claude"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "VaVeQ",
+                  "x": 16,
+                  "y": 168,
+                  "name": "Row 3",
+                  "width": 320,
+                  "height": 42,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "KS9O2",
+                      "name": "App Message",
+                      "cornerRadius": 10,
+                      "padding": [
+                        10,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "uf2sr",
+                          "name": "Message Text",
+                          "fill": "$ink",
+                          "fontFamily": "Figtree",
+                          "fontSize": 16,
+                          "fontWeight": "500",
+                          "lineHeight": 1.3,
+                          "content": "Added a test. All tests pass."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "yecUZ",
+                  "x": 16,
+                  "y": 222,
+                  "name": "Row 4",
+                  "width": 320,
+                  "height": 42,
+                  "justifyContent": "end",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "txZLO",
+                      "name": "User Message",
+                      "fill": "$bubble",
+                      "cornerRadius": [
+                        12,
+                        12,
+                        3,
+                        12
+                      ],
+                      "padding": [
+                        10,
+                        14
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "p1H9si",
+                          "name": "Message Text",
+                          "fill": "$ink",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 15,
+                          "fontWeight": "600",
+                          "lineHeight": 1.3,
+                          "content": "to-claude"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "L0i5nF",
+              "x": 392,
+              "y": 304,
+              "name": "Bridge the whole chat",
+              "width": 216,
+              "height": 46,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "r6eUq",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Bridge Label Row",
+                  "width": 216,
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "hhb5R",
+                      "name": "Bridge Label",
+                      "fill": "#FFFFFF",
+                      "fontFamily": "Figtree",
+                      "fontSize": 16,
+                      "fontWeight": "600",
+                      "content": "the whole chat"
+                    }
+                  ]
+                },
+                {
+                  "type": "path",
+                  "id": "eVcjr",
+                  "x": 20,
+                  "y": 21,
+                  "name": "Bridge Arrow",
+                  "width": 176,
+                  "height": 20,
+                  "stroke": "#FFFFFF",
+                  "strokeWidth": 5,
+                  "strokeLinecap": "round",
+                  "strokeLinejoin": "round",
+                  "geometry": "M0 10h173m-10-10l10 10-10 10",
+                  "viewBox": [
+                    0,
+                    0,
+                    176,
+                    20
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "A5loQ",
+              "x": 392,
+              "y": 412,
+              "name": "Bridge only the new part",
+              "width": 216,
+              "height": 46,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "tYas9",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Bridge Label Row",
+                  "width": 216,
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "G9KOWc",
+                      "name": "Bridge Label",
+                      "fill": "#FFFFFF",
+                      "fontFamily": "Figtree",
+                      "fontSize": 16,
+                      "fontWeight": "600",
+                      "content": "only the new part"
+                    }
+                  ]
+                },
+                {
+                  "type": "path",
+                  "id": "Y6iqtv",
+                  "x": 20,
+                  "y": 21,
+                  "name": "Bridge Arrow",
+                  "width": 176,
+                  "height": 20,
+                  "stroke": "#FFFFFF",
+                  "strokeWidth": 5,
+                  "strokeLinecap": "round",
+                  "strokeLinejoin": "round",
+                  "geometry": "M176 10h-173m10-10l-10 10 10 10",
+                  "viewBox": [
+                    0,
+                    0,
+                    176,
+                    20
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "v82TxI",
+              "x": 40,
+              "y": 512,
+              "name": "Ask Codex without leaving Claude Title",
+              "width": 920,
+              "gap": 14,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Lt8iV",
+                  "name": "Section Name",
+                  "fill": "#FFFFFF",
+                  "fontFamily": "Figtree",
+                  "fontSize": 24,
+                  "fontWeight": "700",
+                  "content": "Ask Codex without leaving Claude"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "UzOmA",
+              "x": 40,
+              "y": 554,
+              "name": "Claude Code Window",
+              "width": 352,
+              "height": 290,
+              "fill": "$window",
+              "cornerRadius": 14,
+              "layout": "none",
+              "clip": true,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "xIGCQ",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Title Bar",
+                  "width": 352,
+                  "height": 46,
+                  "fill": "$bar",
+                  "gap": 9,
+                  "padding": [
+                    0,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "Tz7XN",
+                      "name": "App Dot",
+                      "width": 11,
+                      "height": 11,
+                      "fill": "$claude"
+                    },
+                    {
+                      "type": "text",
+                      "id": "TM0FG",
+                      "name": "App Name",
+                      "fill": "$claude",
+                      "fontFamily": "Figtree",
+                      "fontSize": 16,
+                      "fontWeight": "700",
+                      "content": "Claude Code"
+                    },
+                    {
+                      "type": "text",
+                      "id": "U5L1T3",
+                      "name": "Chat Name",
+                      "fill": "$quiet",
+                      "fontFamily": "Figtree",
+                      "fontSize": 16,
+                      "fontWeight": "normal",
+                      "content": "Fix the login bug"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Jghtm",
+                  "x": 16,
+                  "y": 60,
+                  "name": "Row 1",
+                  "width": 320,
+                  "height": 42,
+                  "justifyContent": "end",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "edFIx",
+                      "name": "User Message",
+                      "fill": "$bubble",
+                      "cornerRadius": [
+                        12,
+                        12,
+                        3,
+                        12
+                      ],
+                      "padding": [
+                        10,
+                        14
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "uUmVt",
+                          "name": "Message Text",
+                          "fill": "$ink",
+                          "fontFamily": "Figtree",
+                          "fontSize": 16,
+                          "fontWeight": "500",
+                          "lineHeight": 1.3,
+                          "content": "Ask Codex if my fix is safe"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "hW8JK",
+                  "x": 16,
+                  "y": 114,
+                  "name": "Row 2",
+                  "width": 320,
+                  "height": 42,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "nP0Ya",
+                      "name": "App Message",
+                      "cornerRadius": 10,
+                      "padding": [
+                        10,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "M6sOcf",
+                          "name": "Message Text",
+                          "fill": "$ink",
+                          "fontFamily": "Figtree",
+                          "fontSize": 16,
+                          "fontWeight": "500",
+                          "lineHeight": 1.3,
+                          "content": "Same bug in refresh.ts. Fixed it too."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "FHjr9",
+                  "x": 16,
+                  "y": 168,
+                  "name": "Row 3",
+                  "width": 320,
+                  "height": 42,
+                  "justifyContent": "end",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "AJhVe",
+                      "name": "User Message",
+                      "fill": "$bubble",
+                      "cornerRadius": [
+                        12,
+                        12,
+                        3,
+                        12
+                      ],
+                      "padding": [
+                        10,
+                        14
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "S9JSOi",
+                          "name": "Message Text",
+                          "fill": "$ink",
+                          "fontFamily": "Figtree",
+                          "fontSize": 16,
+                          "fontWeight": "500",
+                          "lineHeight": 1.3,
+                          "content": "Let Codex make an app icon"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "BuYA7",
+                  "x": 16,
+                  "y": 222,
+                  "name": "Row 4",
+                  "width": 320,
+                  "height": 56,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "ReOMY",
+                      "name": "Image Message",
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "D0itHS",
+                          "name": "App Icon Picture",
+                          "width": 56,
+                          "height": 56,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "icon-example.png",
+                            "mode": "cover"
+                          },
+                          "cornerRadius": 12
+                        },
+                        {
+                          "type": "text",
+                          "id": "jVVHX",
+                          "name": "Image Note",
+                          "fill": "$ink",
+                          "fontFamily": "Figtree",
+                          "fontSize": 16,
+                          "fontWeight": "500",
+                          "content": "Saved as icon.png"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "GflzA",
+              "x": 608,
+              "y": 554,
+              "name": "Codex Window",
+              "width": 352,
+              "height": 290,
+              "fill": "$window",
+              "cornerRadius": 14,
+              "layout": "none",
+              "clip": true,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "c5cOdM",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Title Bar",
+                  "width": 352,
+                  "height": 46,
+                  "fill": "$bar",
+                  "gap": 9,
+                  "padding": [
+                    0,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "wfoYB",
+                      "name": "App Dot",
+                      "width": 11,
+                      "height": 11,
+                      "fill": "$codex"
+                    },
+                    {
+                      "type": "text",
+                      "id": "UuO22",
+                      "name": "App Name",
+                      "fill": "$codex",
+                      "fontFamily": "Figtree",
+                      "fontSize": 16,
+                      "fontWeight": "700",
+                      "content": "Codex"
+                    },
+                    {
+                      "type": "text",
+                      "id": "bKzdX",
+                      "name": "Chat Name",
+                      "fill": "$quiet",
+                      "fontFamily": "Figtree",
+                      "fontSize": 16,
+                      "fontWeight": "normal",
+                      "content": "asked by Claude"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "yLS7l",
+                  "x": 16,
+                  "y": 60,
+                  "name": "Row 1",
+                  "width": 320,
+                  "height": 42,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Q327f",
+                      "name": "Quiet Note",
+                      "fill": "$quiet",
+                      "fontFamily": "Figtree",
+                      "fontSize": 16,
+                      "fontWeight": "normal",
+                      "content": "Reads your files, changes nothing"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "fHq9Z",
+                  "x": 16,
+                  "y": 114,
+                  "name": "Row 2",
+                  "width": 320,
+                  "height": 42,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "IaK4T",
+                      "name": "App Message",
+                      "stroke": "$codex",
+                      "strokeWidth": 1.5,
+                      "strokeAlignment": "inner",
+                      "cornerRadius": 10,
+                      "padding": [
+                        10,
+                        14
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "G1QnxU",
+                          "name": "Message Text",
+                          "fill": "$ink",
+                          "fontFamily": "Figtree",
+                          "fontSize": 16,
+                          "fontWeight": "500",
+                          "lineHeight": 1.3,
+                          "content": "refresh.ts has the same bug"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ThGsr",
+                  "x": 16,
+                  "y": 168,
+                  "name": "Row 3",
+                  "width": 320,
+                  "height": 42,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "DpAVl",
+                      "name": "Quiet Note",
+                      "fill": "$quiet",
+                      "fontFamily": "Figtree",
+                      "fontSize": 16,
+                      "fontWeight": "normal",
+                      "content": "Makes the image"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Z3yP7",
+                  "x": 16,
+                  "y": 222,
+                  "name": "Row 4",
+                  "width": 320,
+                  "height": 56,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "LTw3m",
+                      "name": "Image Message",
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "mTbaD",
+                          "name": "App Icon Picture",
+                          "width": 56,
+                          "height": 56,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "icon-example.png",
+                            "mode": "cover"
+                          },
+                          "cornerRadius": 12
+                        },
+                        {
+                          "type": "text",
+                          "id": "YxNSV",
+                          "name": "Image Note",
+                          "fill": "$ink",
+                          "fontFamily": "Figtree",
+                          "fontSize": 16,
+                          "fontWeight": "500",
+                          "content": "A white key on orange"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Dj75R",
+              "x": 392,
+              "y": 604,
+              "name": "Bridge your question",
+              "width": 216,
+              "height": 46,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "O89Juj",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Bridge Label Row",
+                  "width": 216,
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "O1kkbj",
+                      "name": "Bridge Label",
+                      "fill": "#FFFFFF",
+                      "fontFamily": "Figtree",
+                      "fontSize": 16,
+                      "fontWeight": "600",
+                      "content": "your question"
+                    }
+                  ]
+                },
+                {
+                  "type": "path",
+                  "id": "sBJYx",
+                  "x": 20,
+                  "y": 21,
+                  "name": "Bridge Arrow",
+                  "width": 176,
+                  "height": 20,
+                  "stroke": "#FFFFFF",
+                  "strokeWidth": 5,
+                  "strokeLinecap": "round",
+                  "strokeLinejoin": "round",
+                  "geometry": "M0 10h173m-10-10l10 10-10 10",
+                  "viewBox": [
+                    0,
+                    0,
+                    176,
+                    20
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Lq0lu",
+              "x": 392,
+              "y": 658,
+              "name": "Bridge the answer",
+              "width": 216,
+              "height": 46,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "r4TEF",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Bridge Label Row",
+                  "width": 216,
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "U7wYKr",
+                      "name": "Bridge Label",
+                      "fill": "#FFFFFF",
+                      "fontFamily": "Figtree",
+                      "fontSize": 16,
+                      "fontWeight": "600",
+                      "content": "the answer"
+                    }
+                  ]
+                },
+                {
+                  "type": "path",
+                  "id": "c8Sl2",
+                  "x": 20,
+                  "y": 21,
+                  "name": "Bridge Arrow",
+                  "width": 176,
+                  "height": 20,
+                  "stroke": "#FFFFFF",
+                  "strokeWidth": 5,
+                  "strokeLinecap": "round",
+                  "strokeLinejoin": "round",
+                  "geometry": "M176 10h-173m10-10l-10 10 10 10",
+                  "viewBox": [
+                    0,
+                    0,
+                    176,
+                    20
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "CGiPf",
+              "x": 392,
+              "y": 712,
+              "name": "Bridge your wish",
+              "width": 216,
+              "height": 46,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "SZB9R",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Bridge Label Row",
+                  "width": 216,
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "iPoti",
+                      "name": "Bridge Label",
+                      "fill": "#FFFFFF",
+                      "fontFamily": "Figtree",
+                      "fontSize": 16,
+                      "fontWeight": "600",
+                      "content": "your request"
+                    }
+                  ]
+                },
+                {
+                  "type": "path",
+                  "id": "wiolX",
+                  "x": 20,
+                  "y": 21,
+                  "name": "Bridge Arrow",
+                  "width": 176,
+                  "height": 20,
+                  "stroke": "#FFFFFF",
+                  "strokeWidth": 5,
+                  "strokeLinecap": "round",
+                  "strokeLinejoin": "round",
+                  "geometry": "M0 10h173m-10-10l10 10-10 10",
+                  "viewBox": [
+                    0,
+                    0,
+                    176,
+                    20
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "FJz1B",
+              "x": 392,
+              "y": 773,
+              "name": "Bridge the image",
+              "width": 216,
+              "height": 46,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "KHOmB",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Bridge Label Row",
+                  "width": 216,
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "xqApc",
+                      "name": "Bridge Label",
+                      "fill": "#FFFFFF",
+                      "fontFamily": "Figtree",
+                      "fontSize": 16,
+                      "fontWeight": "600",
+                      "content": "the image"
+                    }
+                  ]
+                },
+                {
+                  "type": "path",
+                  "id": "x0dO1",
+                  "x": 20,
+                  "y": 21,
+                  "name": "Bridge Arrow",
+                  "width": 176,
+                  "height": 20,
+                  "stroke": "#FFFFFF",
+                  "strokeWidth": 5,
+                  "strokeLinecap": "round",
+                  "strokeLinejoin": "round",
+                  "geometry": "M176 10h-173m10-10l-10 10 10 10",
+                  "viewBox": [
+                    0,
+                    0,
+                    176,
+                    20
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "bridge": {
+      "type": "color",
+      "value": "#3657C8"
+    },
+    "window": {
+      "type": "color",
+      "value": "#141824"
+    },
+    "bar": {
+      "type": "color",
+      "value": "#1D2333"
+    },
+    "bubble": {
+      "type": "color",
+      "value": "#2E3853"
+    },
+    "ink": {
+      "type": "color",
+      "value": "#F1F3F9"
+    },
+    "quiet": {
+      "type": "color",
+      "value": "#A4AEC4"
+    },
+    "claude": {
+      "type": "color",
+      "value": "#E8916A"
+    },
+    "codex": {
+      "type": "color",
+      "value": "#5CC9B4"
+    },
+    "sun": {
+      "type": "color",
+      "value": "#FFD866"
+    }
+  }
+}

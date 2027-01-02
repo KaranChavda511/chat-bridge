@@ -1,6 +1,6 @@
 {
   "name": "chat-bridge",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Move chats between Claude Code and Codex, even when one of them has run out of usage.",
   "author": {
     "name": "Karan Chavda"

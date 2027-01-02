@@ -1,15 +1,15 @@
-<img src="assets/icon.svg" width="64" alt="">
+<img src="assets/icon.svg" width="88" alt="">
 
 # Chat Bridge
 
-Move a chat between **Claude Code** and **Codex** and keep working, even when one of them has run out of usage.
+Use **Claude Code** and **Codex** together, with one plugin for both.
 
-- Both directions, into a new chat or back into the same one, as often as you like.
-- Each time, only the new part moves. Nothing is copied twice.
-- It works even when Claude Code or Codex says "usage limit reached", meaning your plan's usage is used up for now:
-  the move runs on your computer and needs no AI.
+- **Move a chat** from one to the other and keep working, even when one of them says "usage limit reached". The move runs on
+  your computer and needs no AI. It goes both ways, into the same chat each time, and nothing is copied twice.
+- **Ask Codex without leaving Claude.** Get a second opinion, an answer from another model, or an image, and go on in the
+  same chat.
 
-<img src="docs/images/overview.png" width="820" alt="Overview: a Claude Code chat and a Codex chat with the same name, Fix the login bug. 1 to-codex moves the chat, 2 from-claude in Codex, 3 to-claude brings the work back into the same Claude chat, 4 next time only the new part moves">
+<img src="docs/images/overview.png" width="820" alt="Two apps, one chat. Move a chat when your usage runs out, no AI needed: to-codex takes the whole chat to Codex, to-claude brings only the new part back. Ask Codex without leaving Claude: a question goes to Codex and the answer or an image comes back">
 
 ## Install
 
@@ -34,14 +34,16 @@ codex plugin add chat-bridge@chat-bridge
 
 You see ``Added plugin `chat-bridge` from marketplace `chat-bridge`.``
 
-**3. Trust the hook in Codex, once.** Codex does not run a plugin's hook until you allow it.
+**3. Reload.** In VS Code press `Ctrl+Shift+P` (`Cmd+Shift+P` on a Mac) and run **Developer: Reload Window**. In a terminal,
+close both apps and start them again.
+
+**4. Trust the hook in Codex.** Codex does not run a plugin's hook until you allow it. Do this after the reload: Codex can
+install the plugin again while it starts, and then it asks again.
 
 - VS Code or the Codex app: **Settings**, then **Hooks**. Find the `UserPromptSubmit` hook from `chat-bridge` and trust it.
 - Terminal: run `codex`, type `/hooks`, choose `UserPromptSubmit`, select the hook from `chat-bridge` and press `t`.
 
-The hook then shows **Trust: Trusted**. Codex calls it "Unnamed hook"; that is normal.
-
-**4. Reload.** In VS Code press `Ctrl+Shift+P` (`Cmd+Shift+P` on a Mac) and run **Developer: Reload Window**. Or start new chats.
+The hook then shows **Trust: Trusted**. Codex calls it "Unnamed hook"; that is normal. Now start a new chat.
 
 **Check:** send `/chat-bridge:to-codex --list` in Claude Code. You see your Codex chats, and nothing moves:
 
@@ -55,9 +57,11 @@ Codex chats, newest first (id, age, title, folder):
 To pick one: /chat-bridge:to-codex --into "WORDS or ID"
 ```
 
-In Codex, `to-claude --list` shows your Claude chats the same way. If Codex answers it like a normal question, do step 3 again.
+In Codex, `to-claude --list` shows your Claude chats the same way. If Codex answers it like a normal question, do step 4 again.
 
-## Use it
+## Move a chat
+
+<img src="docs/images/demo.webp" width="820" alt="Animation: Claude Code says usage limit reached. After /chat-bridge:to-codex the whole chat crosses a bridge to Codex. Codex adds a test, and after to-claude only that new part crosses back into the same Claude chat">
 
 | You are in | Send | What happens |
 |---|---|---|
@@ -70,6 +74,26 @@ In Codex, `to-claude --list` shows your Claude chats the same way. If Codex answ
 - Each answer starts with **Chat Bridge**: the plugin answered, and no AI was used.
 - Above it the app shows a line that looks like an error. It is normal: `UserPromptSubmit operation blocked by hook:` in
   Claude Code, `Hook blocked this message` in Codex in VS Code, `Blocked by hook` in the Codex terminal.
+
+## Ask Codex without leaving Claude
+
+Say it in your own words. Claude calls Codex by itself and goes on with the answer.
+
+<img src="docs/images/ask.png" width="820" alt="Claude Code chat: the user asks for a second opinion from Codex on the login fix, Codex finds a second place with the same mistake, Claude fixes it, then Codex makes an icon that is saved in the project">
+
+| You want | Say, for example |
+|---|---|
+| A second opinion | "Ask Codex why this test fails" |
+| A certain model | "Ask Codex with gpt-6.2-sol if this plan is safe" |
+| An image | "Let Codex make an app icon, a white key on orange, and save it as icon.png" |
+| Your Codex models and usage | "How much Codex usage do I have left?" |
+
+- **It uses AI:** your Codex usage, and a little of Claude. When Claude's usage has run out, move the chat instead.
+- **Codex can read your files but not change them.** Its own MCP servers, apps and plugins are off for these questions.
+- **Codex does not see your Claude chat,** only the question. Claude can ask follow-up questions in the same Codex chat.
+- **Your Codex chat list stays clean:** these chats are archived right away. Images are kept in `~/.codex/generated_images/`.
+- It is an MCP server inside the plugin, so there is nothing extra to install. `/mcp` in Claude Code lists it, with the tools
+  `ask_codex`, `codex_image` and `codex_info`.
 
 ## Step by step: Claude's usage runs out, you go on in Codex, and come back
 
@@ -173,7 +197,9 @@ this list in the app. In Claude Code, the short forms `/to-codex` and `/from-cod
 | You see | Do this |
 |---|---|
 | Codex answers `to-claude` like a normal question | The hook is not trusted yet: do install steps 3 and 4 |
-| It worked in Codex and stopped after a plugin update | Trust the hook again and reload the window. Codex asks after every update |
+| It worked in Codex and stopped after a plugin update | Reload the window, then trust the hook again. Codex asks after every update |
+| "plugin contents changed; hook approval required" in Codex | The same: trust the hook again |
+| Claude does not find the Codex tools | Start a new chat. `/mcp` shows if the server `codex` is connected |
 | Claude says the hook did not run | Type `/hooks` in Claude Code and look for `chat-bridge`. Check that `python3 --version` works |
 | "Codex was not found" | Set `CODEX_BIN` to the full path of the Codex program |
 | "Several chats match" | Use more words of the title, or the id from `--list` |
@@ -181,8 +207,9 @@ this list in the app. In Claude Code, the short forms `/to-codex` and `/from-cod
 
 ## Good to know
 
-- **Privacy.** A moved chat goes to the other company's AI as soon as you send a message there. Check that this is allowed
-  for your client or project. Copies of chat text stay on your computer, in `~/.claude/codex-handoffs/`.
+- **Privacy.** A moved chat goes to the other company's AI as soon as you send a message there. When Claude asks Codex, the
+  question and the files Codex opens go to OpenAI. Check that this is allowed for your client or project. Copies of chat text
+  stay on your computer, in `~/.claude/codex-handoffs/`.
 - **How it moves.** Claude to Codex uses Codex's own import, plus a notes file that `from-claude` makes Codex read. Codex to
   Claude adds the messages and commands at the end of the Claude chat, after a note that starts with `[Moved from Codex]`.
   A bookmark for each pair of chats makes sure nothing moves twice.
@@ -217,7 +244,7 @@ codex plugin marketplace upgrade chat-bridge
 codex plugin add chat-bridge@chat-bridge
 ```
 
-Then trust the hook again and reload the window. Codex asks again after every update.
+Then reload the window and trust the hook again. Codex asks again after every update.
 
 **Uninstall.**
 

@@ -31,16 +31,17 @@ codex plugin add chat-bridge@chat-bridge
 ```
 
 - **Claude Code** reads a local folder in place: your changes apply to every new chat.
-- **Codex** installs a copy. After each change run `codex plugin add chat-bridge@chat-bridge` again, trust the hook again
-  (Settings, then Hooks, or `/hooks` in the terminal), and reload the VS Code window.
+- **Codex** installs a copy. After each change run `codex plugin add chat-bridge@chat-bridge` again, reload the VS Code window, and
+  trust the hook again (Settings, then Hooks, or `/hooks` in the terminal).
 
 ## Run the test
 
 ```
 python3 tests/round_trip.py
+python3 tests/mcp_server.py
 ```
 
-The last line must be `ALL PASS`. The test works in a throwaway folder, makes no AI call and never touches your real chats.
+The last line of both must be `ALL PASS`. The tests work in a throwaway folder, make no AI call and never touch your real chats.
 
 When you fix a bug, add a check for it to `tests/round_trip.py`. Then undo your fix for a moment and confirm that the check fails.
 
@@ -49,6 +50,8 @@ When you fix a bug, add a check for it to `tests/round_trip.py`. Then undo your 
 - `hooks/on_prompt.py` runs before every message in both apps. It must stay fast, and it must never call an AI:
   that is what lets the plugin work even when the user's usage has run out.
 - `lib/chat_bridge.py` does the moving. `commands/` is only for Claude Code, `codex-skills/` only for Codex.
+- `lib/codex_mcp.py` lets Claude ask Codex. Codex must stay read-only there, with its MCP servers, apps and plugins off: Claude calls it
+  by itself. Only `.claude-plugin/plugin.json` names this server, or Codex would start it too.
 - Use only the Python standard library, Python 3.9 or newer.
 - Nothing may be written into the plugin folder while it runs, not even `__pycache__`: Codex trusts the exact files and would
   ask for approval again. Run Python with `-B` when you try things by hand.
@@ -58,5 +61,5 @@ When you fix a bug, add a check for it to `tests/round_trip.py`. Then undo your 
 
 ## Releases (maintainers)
 
-Raise `version` in both `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json`, to the same number.
+Raise `version` in both `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json`, to the same number, and in `lib/codex_mcp.py`.
 Without a new version, Claude Code users do not receive the change.
