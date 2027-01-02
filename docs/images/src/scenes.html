@@ -60,35 +60,60 @@
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .box code { white-space: nowrap; }
   .box.empty { visibility: hidden; }
+  .band { grid-column: 1 / -1; font-size: 16px; padding: 12px 4px 0; border-top: 1px solid var(--line); margin-top: 6px; }
+  .codexline { color: var(--codex); }
+  .codexanswer { border-color: #2f5a52; background: #14211f; margin-top: 8px; }
+  .pic { display: flex; align-items: center; gap: 16px; }
+  .pic img { width: 92px; height: 92px; border-radius: 10px; display: block; }
+  .dimtext { color: var(--dim); font-size: 13px; }
 </style></head>
 <body>
 
-<!-- 0: the whole round trip -->
+<!-- 0: what the plugin does -->
 <section class="scene" id="overview">
-  <div class="top"><div class="ttl">Chat Bridge: one chat, two apps, the same name on both sides</div><div class="tag">Illustration</div></div>
+  <div class="top"><div class="ttl">Chat Bridge: Claude Code and Codex, working together</div><div class="tag">Illustration</div></div>
   <div class="lanes">
     <div class="lanehead claude"><span class="dot" style="background:var(--claude)"></span>Claude Code</div><div></div>
     <div class="lanehead codex"><span class="dot" style="background:var(--codex)"></span>Codex</div>
 
-    <div class="box"><span class="n">1</span>Working in the chat <b>Fix the login bug</b>. Claude's usage runs out. Send <code>/chat-bridge:to-codex</code></div>
+    <div class="band"><b>Move a chat</b> when your usage runs out<span class="pill">no AI needed</span></div>
+    <div class="box">Claude's usage runs out in the chat <b>Fix the login bug</b>. Send <code>/chat-bridge:to-codex</code></div>
     <div class="arrow"><div class="ln">⟶</div>the chat moves</div>
-    <div class="box">A Codex chat <b>Fix the login bug</b> appears, with the Claude messages in it</div>
+    <div class="box">The chat is here, with the same name. Send <code>from-claude</code> and go on with the work</div>
 
-    <div class="box empty"></div><div></div>
-    <div class="box"><span class="n">2</span>Open it and send <code>from-claude</code>. Codex reads the notes and goes on with the work</div>
+    <div class="box">The Codex work is added to the <b>same</b> chat. Go on in Claude</div>
+    <div class="arrow"><div class="ln">⟵</div>only the new part</div>
+    <div class="box">Done, or Codex's usage runs out? Send <code>to-claude</code></div>
 
-    <div class="box">The Codex work is added to the <b>same</b> chat <b>Fix the login bug</b></div>
-    <div class="arrow"><div class="ln">⟵</div>back to the same chat</div>
-    <div class="box"><span class="n">3</span>When you are done, or Codex's usage runs out, send <code>to-claude</code></div>
+    <div class="band"><b>Ask Codex</b> without leaving Claude<span class="pill">new</span></div>
+    <div class="box">Say: <b>"Ask Codex if this fix is safe"</b> or <b>"Let Codex make an icon"</b></div>
+    <div class="arrow"><div class="ln">⟶</div>the question</div>
+    <div class="box">Codex reads your files, but cannot change them. You can choose the model</div>
 
-    <div class="box"><span class="n">4</span>Go on in Claude. When its usage runs out again, send <code>/chat-bridge:to-codex</code></div>
-    <div class="arrow"><div class="ln">⟶</div>only the new part</div>
-    <div class="box">Only the new work goes into the <b>same</b> Codex chat. Send <code>from-claude</code> there</div>
+    <div class="box">Claude goes on with it, in the same chat</div>
+    <div class="arrow"><div class="ln">⟵</div>the answer</div>
+    <div class="box">A second opinion, an answer or an image</div>
   </div>
-  <div class="chips">
-    <div class="chip"><b>No AI needed</b>: works when your usage has run out</div>
-    <div class="chip"><b>Same chat</b> and the same name on both sides</div>
-    <div class="chip"><b>Nothing copied twice</b></div>
+</section>
+
+<!-- ask: Codex helps inside the Claude chat -->
+<section class="scene" id="ask">
+  <div class="top"><div class="ttl">In Claude Code: ask Codex in your own words</div><div class="tag">Illustration</div></div>
+  <div class="panel claude">
+    <div class="bar"><span class="app"><span class="dot"></span>CLAUDE CODE</span><span class="sep">/</span><span class="chat">Fix the login bug</span></div>
+    <div class="msgs">
+      <div class="u">Ask Codex if my fix in <code>auth.ts</code> is safe</div>
+      <div>
+        <div class="row"><div class="hookline codexline">codex · ask_codex</div><span class="pill">Claude calls Codex by itself</span></div>
+        <div class="answer codexanswer">The fix is right, but <code>refresh.ts</code> has the same mistake: it also reads the session time in seconds. Users who refresh the page are still logged out early.</div>
+      </div>
+      <div class="a">I checked it, and Codex is right. Now <code>refresh.ts</code> is fixed too, and all tests pass.</div>
+      <div class="u">Let Codex make an app icon, a red apple, and save it as <code>icon.png</code></div>
+      <div>
+        <div class="row"><div class="hookline codexline">codex · codex_image</div></div>
+        <div class="answer codexanswer pic"><img src="icon-example.png" alt=""><div>Saved as <code>icon.png</code> in your project<br><span class="dimtext">made by the image generator in Codex</span></div></div>
+      </div>
+    </div>
   </div>
 </section>
 

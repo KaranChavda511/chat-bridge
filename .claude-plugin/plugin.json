@@ -2,7 +2,7 @@
   "name": "chat-bridge",
   "displayName": "Chat Bridge",
   "version": "0.2.0",
-  "description": "Move chats between Claude Code and Codex, even when one of them has run out of usage. Plus: Codex reviews a plan.",
+  "description": "Move chats between Claude Code and Codex, even when one of them has run out of usage, and let Claude ask Codex for answers and images during a chat.",
   "author": {
     "name": "Karan Chavda"
   },

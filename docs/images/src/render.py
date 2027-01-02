@@ -1,11 +1,12 @@
 """Render the README pictures from scenes.html: one sharp PNG per scene, trimmed to the card.
-Needs Google Chrome (or Chromium) and Pillow. Run from anywhere: python3 docs/images/src/render.py"""
+Needs Google Chrome (or Chromium) and Pillow. Run from anywhere: python3 docs/images/src/render.py
+Only some of them: add their names, for example: render.py overview ask"""
 import os, shutil, subprocess, sys, tempfile
 from PIL import Image, ImageChops
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(HERE)
-SCENES = ['overview', 'step1', 'step2', 'step3', 'step4', 'step5']
+SCENES = sys.argv[1:] or ['overview', 'ask', 'step1', 'step2', 'step3', 'step4', 'step5']
 CHROME = next((c for c in ('google-chrome', 'chromium', 'chromium-browser') if shutil.which(c)), None)
 if not CHROME:
     sys.exit('Google Chrome or Chromium is needed.')

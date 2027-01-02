@@ -31,8 +31,8 @@ codex plugin add chat-bridge@chat-bridge
 ```
 
 - **Claude Code** reads a local folder in place: your changes apply to every new chat.
-- **Codex** installs a copy. After each change run `codex plugin add chat-bridge@chat-bridge` again, trust the hook again
-  (Settings, then Hooks, or `/hooks` in the terminal), and reload the VS Code window.
+- **Codex** installs a copy. After each change run `codex plugin add chat-bridge@chat-bridge` again, reload the VS Code window, and
+  trust the hook again (Settings, then Hooks, or `/hooks` in the terminal).
 
 ## Run the test
 
